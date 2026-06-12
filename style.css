@@ -1,0 +1,221 @@
+/* Configurações Gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Ativa a rolagem macia nativa no navegador */
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #f4f7f5;
+    color: #2c3e50;
+    line-height: 1.6;
+}
+
+/* Header e Canvas Interativo */
+header {
+    position: relative;
+    height: 70vh;
+    width: 100%;
+    overflow: hidden;
+    background-color: #1b3a24;
+}
+
+#canvas-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+#canvas-container canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+}
+
+/* Camada de texto sobre o canvas */
+.header-overlay {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    text-align: center;
+    color: white;
+    background: rgba(15, 34, 21, 0.4); 
+    padding: 20px;
+    
+    /* CRÍTICO: Deixa o mouse passar para o p5.js interagir com as partículas */
+    pointer-events: none; 
+}
+
+.header-overlay h1, 
+.header-overlay p {
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+}
+
+.header-overlay h1 {
+    font-size: 3rem;
+    font-weight: 800;
+}
+
+.header-overlay p {
+    font-size: 1.3rem;
+    max-width: 600px;
+}
+
+/* Botão Principal Dinâmico */
+.btn-principal {
+    display: inline-block;
+    padding: 14px 35px;
+    background-color: #2ecc71;
+    color: white;
+    text-decoration: none;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 1.1rem;
+    letter-spacing: 0.5px;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.3);
+    
+    /* CRÍTICO: Reativa o clique individual do botão de forma absoluta */
+    pointer-events: auto; 
+    cursor: pointer;
+}
+
+/* Efeito Hover interativo e responsivo */
+.btn-principal:hover {
+    background-color: #27ae60;
+    transform: scale(1.08); /* Aumenta levemente com efeito elástico */
+    box-shadow: 0 8px 25px rgba(39, 174, 96, 0.5);
+}
+
+.btn-principal:active {
+    transform: scale(0.98); /* Efeito de clique físico */
+}
+
+/* Seções de Conteúdo */
+.section-container {
+    padding: 80px 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.section-container h2 {
+    font-size: 2.2rem;
+    color: #1b3a24;
+    margin-bottom: 20px;
+}
+
+.section-container p {
+    max-width: 800px;
+    margin: 0 auto 40px auto;
+    font-size: 1.1rem;
+    color: #555;
+}
+
+/* Grid de Cards */
+.grid-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin-top: 20px;
+}
+
+.card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease;
+    flex: 1;
+    min-width: 300px;
+    max-width: 480px;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+}
+
+.card img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+}
+
+.card h3 {
+    padding: 20px 20px 10px 20px;
+    color: #1b3a24;
+    font-size: 1.4rem;
+}
+
+.card p {
+    padding: 0 20px 20px 20px;
+    font-size: 0.95rem;
+    color: #666;
+    text-align: left;
+}
+
+/* Seção Pilares */
+.section-escrita {
+    background-color: #1e3524;
+    color: white;
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.section-escrita h2 {
+    font-size: 2.2rem;
+    margin-bottom: 40px;
+}
+
+.pilares-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.pilar {
+    flex: 1;
+    min-width: 280px;
+    background: rgba(255, 255, 255, 0.06);
+    padding: 30px;
+    border-radius: 8px;
+    border-top: 4px solid #2ecc71;
+    text-align: left;
+}
+
+.pilar h4 {
+    font-size: 1.3rem;
+    margin-bottom: 12px;
+    color: #2ecc71;
+}
+
+footer {
+    background-color: #0d1a11;
+    color: #7f8c8d;
+    text-align: center;
+    padding: 25px;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .header-overlay h1 { font-size: 2.2rem; }
+    .header-overlay p { font-size: 1.1rem; }
+}
